@@ -20,7 +20,8 @@ ENV VITE_API_URL=${VITE_API_URL}
 RUN npm run build
 
 # Stage 2: Serve the production bundle with Nginx Alpine
-FROM nginx:1.27-alpine
+# Official stable Alpine 3.24 slim runtime; avoids unused libxml2/XSLT modules.
+FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
 
 # Patch underlying Alpine OS packages against known CVEs
 RUN apk update && apk upgrade --no-cache
