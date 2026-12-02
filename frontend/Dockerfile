@@ -21,7 +21,7 @@ RUN npm run build
 
 # Stage 2: Serve the production bundle with Nginx Alpine
 # Official stable Alpine 3.24 slim runtime; avoids unused libxml2/XSLT modules.
-FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900 AS runtime
 
 # Patch underlying Alpine OS packages against known CVEs
 RUN apk update && apk upgrade --no-cache

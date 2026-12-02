@@ -248,6 +248,8 @@ jobs:
           load: true
           tags: moss-marrow-scan/${{ matrix.app }}:${{ github.sha }}
           build-args: ${{ matrix.build-args }}
+          # The frontend runtime must rerun apk upgrade on every security scan.
+          no-cache-filters: ${{ matrix.app == 'frontend' && 'runtime' || '' }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
 

@@ -91,6 +91,8 @@ jobs:
           push: true
           tags: ${{ steps.ecr-login.outputs.registry }}/moss-marrow/frontend:${{ github.sha }}
           build-args: VITE_API_URL=/api/v1
+          # Refresh Alpine security updates even when application layers are cached.
+          no-cache-filters: runtime
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
           provenance: true
