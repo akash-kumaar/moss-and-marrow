@@ -32,6 +32,7 @@ RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf \
     && touch /etc/nginx/moss-tls/https-server.conf /etc/nginx/moss-tls/https-redirect.conf
 
 # Copy custom Nginx configuration
+COPY nginx-main.conf /etc/nginx/nginx.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY nginx-routes.conf /etc/nginx/snippets/moss-routes.conf
 
