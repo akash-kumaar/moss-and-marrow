@@ -2,6 +2,9 @@
 # security scans are repeatable instead of depending on the mutable 22-alpine tag.
 FROM node:22.23.5-alpine3.24
 
+# Apply available Alpine security fixes before installing application packages.
+RUN apk upgrade --no-cache
+
 # Set node environment
 ENV NODE_ENV=production
 
